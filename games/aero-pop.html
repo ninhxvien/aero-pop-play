@@ -4,9 +4,65 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Aero Pop Deluxe · Retro5 2026</title>
-  <script type="module" crossorigin src="../assets/game-YK0xbKDl.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/three-core-Cd-7SKTH.js">
+  <meta name="theme-color" content="#9cc9ea" />
+  <script>
+    // Match kit3d/config and library, including ?lite=0 on a touch screen.
+    (() => {
+      const q = new URLSearchParams(location.search);
+      const lite = q.has('lite') ? q.get('lite') !== '0' : matchMedia('(pointer: coarse)').matches;
+      const base = location.pathname.includes('/games/') ? '../' : './';
+      const preload = (path, as) => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = as;
+        if (as === 'fetch') link.fetchPriority = 'low';
+        link.crossOrigin = 'anonymous';
+        link.href = base + path;
+        link.onload = () => {
+          const meter = document.querySelector('#winding progress');
+          if (meter) meter.value++;
+        };
+        document.head.append(link);
+      };
+      preload('art/aero-pop/room-wood.webp', 'image');
+      for (const family of ['hero', 'loot', 'stage', 'critters']) {
+        preload('models/aero-pop/' + family + (lite ? '.lite' : '') + '.glb', 'fetch');
+      }
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; background: #9cc9ea; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+    #winding { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: radial-gradient(circle at 74% 20%, #fffde3, transparent 35%), linear-gradient(#9cc9ea, #e0f4ff 68%, #ffdfae);
+      font: bold 16px/1.4 'Trebuchet MS', sans-serif; color: #794d2b; }
+    #winding[hidden], #winding [hidden] { display: none; }
+    #winding section { width: min(80vw, 320px); box-sizing: border-box; border: 4px solid #c98d4e; border-radius: 28px;
+      background: #fff6e2; padding: 22px; box-shadow: 0 7px #8a5a30, 0 18px 36px #794d2b44; }
+    #winding b { display: block; color: #117969; font-size: 38px; text-shadow: 0 3px #a5ded0; }
+    #winding progress { width: 100%; height: 20px; margin-top: 12px; accent-color: #12816c; }
+    #winding button { display: block; background: #12816c; color: white; font: inherit; margin: 14px auto 0; border-radius: 14px; border: 0; padding: 12px 22px; }
+  </style>
+  <script type="module" crossorigin src="../assets/game-Datjp-3Y.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/three-core-BsN8y3Ce.js">
 </head>
 <body>
+  <div id="winding" role="status">
+    <section><b>Aero Pop</b><span>Opening the toy room…</span>
+      <progress aria-label="Loading" max="15" value="0"></progress>
+      <button hidden>Try again</button>
+    </section>
+  </div>
+  <script>
+    // Module failures happen before the game can install its own retry handler.
+    window.addEventListener('error', event => {
+      if (!(event.target instanceof HTMLScriptElement) || event.target.type !== 'module') return;
+      document.querySelector('#winding span').textContent = 'Could not download the game.';
+      document.querySelector('#winding progress').hidden = true;
+      const retry = document.querySelector('#winding button');
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+    }, true);
+  </script>
 </body>
 </html>
