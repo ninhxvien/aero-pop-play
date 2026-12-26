@@ -1,0 +1,13 @@
+{
+  "name": "Aero Pop",
+  "short_name": "Aero Pop",
+  "start_url": "../../games/aero-pop.html",
+  "scope": "../../",
+  "display": "fullscreen",
+  "background_color": "#9cc9ea",
+  "theme_color": "#9cc9ea",
+  "icons": [
+    { "src": "ui/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ui/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
